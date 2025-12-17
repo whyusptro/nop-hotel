@@ -1,0 +1,171 @@
+:root {
+  --bg: #0b0f14;
+  --card: #111827;
+  --accent: #c9a14a;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+}
+
+* {box-sizing: border-box; margin: 0; padding: 0;}
+html {scroll-behavior: smooth;}
+body {
+  font-family: 'Roboto', Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a {text-decoration: none; color: inherit; transition: color 0.3s;}
+
+header {
+  background: linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
+              url('../assets/images/hero.jpg.avif') center/cover no-repeat;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-attachment: fixed; /* Parallax */
+  background-size: cover;
+  background-position: center;
+}
+.container {width: 90%; max-width: 1200px; margin: auto;
+ padding-left: 20px;
+  padding-right: 20px;}
+nav {display: flex; justify-content: space-between; align-items: center; padding: 20px 0;}
+nav h1 {font-size: 1.8rem; letter-spacing: 1px; color: var(--accent);}
+nav ul {display: flex; gap: 25px; list-style: none;}
+nav ul li a {color: var(--muted);}
+nav ul li a:hover {color: var(--accent);}
+
+/* Hero hover animation */
+.hero {
+  max-width: 650px;
+  margin-top: 80px;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.hero:hover {transform: translateY(-10px); opacity: 0.95;}
+.hero h2 {font-size: 3rem; margin-bottom: 20px;}
+.hero p {color: var(--muted); font-size: 1.1rem; margin-bottom: 30px;}
+.wa-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: #25D366; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.wa-btn img {width: 30px; height: 30px;}
+.wa-btn:hover {transform: scale(1.15); box-shadow: 0 20px 40px rgba(0,0,0,0.6);}
+
+section {padding: 80px 0; padding-left: 10px;
+  padding-right: 10px;}
+h3.section-title {text-align: center; font-size: 2.2rem; margin-bottom: 50px; position: relative; display: inline-block;}
+h3.section-title::after {
+  content: '';
+  width: 50px; height: 3px;
+  background: var(--accent);
+  display: block; margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* Rooms */
+.rooms {display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;}
+.card {background: var(--card); border-radius: 18px; overflow: hidden; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35); transition: transform 0.4s ease, box-shadow 0.4s ease; display: flex; flex-direction: column;}
+.card:hover {transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);}
+.card img {width: 100%; height: 200px; object-fit: cover;}
+.card .content {padding: 22px; flex: 1; display: flex; flex-direction: column;}
+.card h4 {margin-bottom: 12px; font-weight: 500;}
+.card p {flex: 1; color: var(--muted);}
+.price {color: var(--accent); font-weight: bold; margin: 15px 0;}
+.card a {display: inline-block; padding: 10px 18px; text-align: center; border-radius: 8px; background: var(--accent); color: var(--bg); font-weight: 500; transition: background 0.3s, transform 0.3s;}
+.card a:hover {background: #e0b94b; transform: scale(1.05);}
+
+/* Facilities */
+.facilities ul {display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 20px; list-style: none;}
+.facilities li {background: var(--card); padding: 18px; border-radius: 12px; text-align: center; font-weight: 500; transition: transform 0.3s, box-shadow 0.3s; cursor: default;}
+.facilities li:hover {transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
+
+/* Testimonials */
+.testimonial-slider {position: relative; overflow: hidden; max-width: 700px; margin: auto;}
+.testimonial {display: none; text-align: center; padding: 20px; background: var(--card); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);}
+.testimonial.active {display: block;}
+.testimonial p {font-size: 1.1rem; margin-bottom: 15px;}
+.testimonial h5 {color: var(--accent); font-weight: 500;}
+.testimonial-buttons {text-align: center; margin-top: 20px;}
+.testimonial-buttons button {background: var(--accent); border: none; padding: 8px 15px; margin: 0 5px; border-radius: 6px; color: var(--bg); cursor: pointer; transition: background 0.3s;}
+.testimonial-buttons button:hover {background: #e0b94b;}
+
+/* Contact */
+.contact-box {background: var(--card); border-radius: 22px; padding: 45px; display: grid; grid-template-columns: 1fr 1fr; gap: 35px;}
+.contact-box a {color: var(--accent); font-weight: 500;}
+.contact-box a:hover {text-decoration: underline;}
+
+/* Animasi fade-in scroll */
+.fade-in {opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease-out, transform 0.8s ease-out;}
+.fade-in.show {opacity: 1; transform: translateY(0);}
+
+/* Footer */
+footer {text-align: center; padding: 25px; padding-left: 10px;
+  padding-right: 10px; color: var(--muted); border-top: 1px solid #1f2937;}
+
+/* Responsive */
+@media(max-width: 768px) {
+  nav ul {display: none;}
+  .hero h2 {font-size: 2.2rem;}
+  .contact-box {grid-template-columns: 1fr;}
+  .card img {height: 180px;}
+}
+
+/* Navbar fixed di atas layar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  position: fixed;       /* tetap di atas */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(11, 15, 20, 0.9); /* semi-transparan awal */
+  z-index: 1000;
+  transition: background 0.3s ease;
+}
+
+/* Header container padding agar konten tidak tertutup navbar */
+header .container {
+  padding-top: 100px; /* sesuaikan dengan tinggi navbar */
+}
+/* Navbar fixed di atas layar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px; /* <-- tambahkan jarak kiri & kanan */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(11, 15, 20, 0.9); /* semi-transparan awal */
+  z-index: 1000;
+  transition: background 0.3s ease;
+}
+
+/* Jika ingin hanya container navbar diberi padding */
+header nav .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-left: 20px;  /* jarak kiri logo & menu */
+  padding-right: 20px; /* jarak kanan logo & menu */
+}
+
+
+@media(max-width:768px){
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .hero h2 {
+    font-size: 2rem;
+  }
+}
